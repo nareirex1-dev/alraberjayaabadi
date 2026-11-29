@@ -1116,7 +1116,13 @@ footer {
   .about-grid {
     gap: 32px;
   }
+  .hero-content {
+    right: 5%;
+    max-width: 420px;
+    padding: 0 24px;
+  }
 }
+
 /* Tablet portrait & HP besar: nav ringkas + hamburger */
 @media (max-width: 860px) {
   .menu-li {
@@ -1132,7 +1138,6 @@ footer {
     display: none;
   }
   nav .brand .brand-text .brand-main {
-    /* fluid: menyusut mengikuti lebar layar agar tetap satu baris */
     font-size: clamp(0.7rem, 2.9vw, 1rem);
   }
   nav {
@@ -1160,14 +1165,35 @@ footer {
     text-align: center;
   }
   .hero {
-    height: 43vh;
-    height: 43svh;
-    min-height: 260px;
+    height: 55vh;
+    height: 55svh;
+    min-height: 320px;
+  }
+  /* Hero content: pindah ke tengah di tablet */
+  .hero-content {
+    position: absolute;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    align-items: center;
+    max-width: 90%;
+    padding: 0 20px;
+    width: auto;
+  }
+  .hero-content h1 {
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    white-space: normal;
+  }
+  .hero-content p {
+    white-space: normal;
+    font-size: 0.9rem;
   }
   .section-title {
     font-size: 1.6rem;
   }
 }
+
 /* HP */
 @media (max-width: 600px) {
   .cart-btn {
@@ -1191,8 +1217,27 @@ footer {
     width: 100%;
     max-width: 100%;
   }
+  .hero {
+    height: 50vh;
+    height: 50svh;
+    min-height: 280px;
+  }
+  .hero-content h1 {
+    font-size: clamp(1.2rem, 5vw, 1.8rem);
+    white-space: normal;
+    letter-spacing: 2px;
+  }
+  .hero-content p {
+    font-size: 0.78rem;
+    white-space: normal;
+  }
+  .hero-content a {
+    padding: 8px 20px;
+    font-size: 0.82rem;
+  }
 }
-/* HP kecil: brand menjadi 2 baris tertata (balance), elemen lebih padat */
+
+/* HP kecil */
 @media (max-width: 380px) {
   nav {
     padding: 10px 4%;
@@ -1224,8 +1269,16 @@ footer {
     width: 38px;
     height: 38px;
   }
+  .hero-content h1 {
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+  }
+  .hero-content p {
+    font-size: 0.72rem;
+  }
 }
-/* HP landscape (layar pendek): hero memenuhi tinggi layar, judul lebih ringkas */
+
+/* HP landscape */
 @media (max-height: 520px) and (orientation: landscape) {
   .hero {
     height: auto;
@@ -1233,11 +1286,18 @@ footer {
     min-height: 100svh;
     padding: 90px 20px 50px;
   }
+  .hero-content {
+    position: relative;
+    right: auto;
+    left: auto;
+    transform: none;
+  }
   .hero-content h1 {
-    font-size: clamp(1.5rem, 5vw, 2.6rem);
+    font-size: clamp(1.2rem, 4vw, 2rem);
   }
 }
-/* Layar besar (laptop/monitor lebar): batasi lebar grid agar proporsional */
+
+/* Layar besar */
 @media (min-width: 1600px) {
   .catalog .grid,
   .howto .steps {
@@ -1246,7 +1306,8 @@ footer {
     margin-right: auto;
   }
 }
-/* Perangkat sentuh: hilangkan hover "lengket", cegah zoom iOS, perbesar target sentuh */
+
+/* Perangkat sentuh */
 @media (hover: none) and (pointer: coarse) {
   .card:hover,
   .step:hover {
@@ -1254,11 +1315,6 @@ footer {
   }
   .marquee-group .item:hover img {
     transform: none;
-  }
-  .package-select {
-    font-size: 1rem;
-    padding-top: 12px;
-    padding-bottom: 12px;
   }
   nav .brand:hover img.logo-img {
     transform: none;
