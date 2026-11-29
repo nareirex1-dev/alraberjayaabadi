@@ -1,13 +1,8 @@
 /* ========== CONFIG ========== */
 const WA_NUMBER = "6281234567890"; // ⚠️ WAJIB diganti dengan nomor WhatsApp perusahaan (format 62xxx)
 
-/* ========== EXPORT PACKAGE DATA (USD surcharge per kg) ========== */
-const packages = {
-  EXW: { label: "EXW (Ex Works)", add: 0.0 },
-  FOB: { label: "FOB (Free On Board)", add: 0.5 },
-  CFR: { label: "CFR (Cost & Freight)", add: 1.2 },
-  CIF: { label: "CIF (Cost, Insurance & Freight)", add: 1.5 },
-};
+/* ========== PRICE TERM: FOB only ========== */
+const PRICE_TERM = "FOB (Free On Board)";
 
 /* ========== PRODUCT DATA ========== */
 /* Nilai spesifikasi di bawah adalah contoh wajar untuk kopi green bean —
@@ -15,12 +10,11 @@ const packages = {
 const products = [
   {
     id: 1,
-    name: "green_bean_arabica",
+    name: "GREEN BEAN ARABICA",
     specs: {
-      moisture: "12%",
-      defect: "0.5%",
+      moisture: "11%",
+      defect: "10%",
       grade: "Grade 1",
-      beanSize: "Screen 16–18",
     },
     basePrice: 7.5,
     minOrder: 5,
@@ -102,8 +96,8 @@ function loadCart() {
 const usd = (n) =>
   "$ " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
-function priceOf(product, packageKey) {
-  return product.basePrice + packages[packageKey].add;
+function priceOf(product) {
+  return product.basePrice;
 }
 
 /* ========== RENDER CATALOG ========== */
@@ -111,8 +105,6 @@ function renderProducts() {
   const grid = document.getElementById("product-grid");
   grid.innerHTML = products
     .map((p) => {
-      const defaultPkg = "EXW";
-      const defaultPrice = priceOf(p, defaultPkg);
       return `
     <div class="card">
       <div class="img-wrap"><img src="${p.img}" alt="${p.name}" loading="lazy" decoding="async"></div>
@@ -129,18 +121,8 @@ function renderProducts() {
           <div class="spec-note">You can also request a custom specification.</div>
         </div>
 
-        <div class="package-label">Select Price Term</div>
-        <select class="package-select" id="pkg-${p.id}" onchange="updateCardPrice(${p.id})">
-          ${Object.entries(packages)
-            .map(
-              ([key, val]) =>
-                `<option value="${key}" ${key === defaultPkg ? "selected" : ""}>${val.label}</option>`,
-            )
-            .join("")}
-        </select>
-
-        <div class="price" id="price-${p.id}">${usd(defaultPrice)} <small>/kg</small></div>
-        <div class="price-note" id="note-${p.id}">Price EXW (Ex Works)</div>
+        <div class="price">${usd(p.basePrice)} <small>/kg</small></div>
+        <div class="price-note">Price FOB (Free On Board)</div>
 
         <div class="min-order">Min. order: ${p.minOrder} kg</div>
         <div class="qty-control">
@@ -156,14 +138,7 @@ function renderProducts() {
     .join("");
 }
 
-/* ========== UPDATE PRICE ON PACKAGE CHANGE ========== */
-function updateCardPrice(id) {
-  const p = products.find((x) => x.id === id);
-  const pkgKey = document.getElementById(`pkg-${id}`).value;
-  const price = priceOf(p, pkgKey);
-  document.getElementById(`price-${id}`).innerHTML = `${usd(price)} <small>/kg</small>`;
-  document.getElementById(`note-${id}`).textContent = `Price ${packages[pkgKey].label}`;
-}
+/* ========== UPDATE PRICE ON PACKAGE CHANGE (dihapus, FOB only) ========== */
 
 /* ========== QTY ========== */
 function changeQty(id, delta) {
@@ -178,11 +153,10 @@ function changeQty(id, delta) {
 /* ========== ADD TO CART ========== */
 function addToCart(id) {
   const p = products.find((x) => x.id === id);
-  const pkgKey = document.getElementById(`pkg-${id}`).value;
   const qty = parseInt(document.getElementById(`qty-${id}`).value);
-  const price = priceOf(p, pkgKey);
+  const price = priceOf(p);
 
-  const existing = cart.find((c) => c.id === id && c.package === pkgKey);
+  const existing = cart.find((c) => c.id === id);
   if (existing) {
     existing.qty += qty;
   } else {
@@ -190,8 +164,8 @@ function addToCart(id) {
       id: p.id,
       name: p.name,
       img: p.img,
-      package: pkgKey,
-      packageLabel: packages[pkgKey].label,
+      package: "FOB",
+      packageLabel: PRICE_TERM,
       price: price,
       qty: qty,
     });
