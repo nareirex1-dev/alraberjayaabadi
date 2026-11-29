@@ -127,9 +127,18 @@ function renderProducts() {
         </div>
 
         <div class="price-block">
-          <div class="price-term-label">FOB — ${p.port}</div>
-          <div class="price-main">$${p.pricePerMT.toLocaleString("en-US")} <small>/ MT</small></div>
-          <div class="price-alt">or $${p.basePrice} <small>/ kg</small></div>
+          <div class="price-term-label">🚢 FOB · ${p.port}</div>
+          <div class="price-main">
+            <span class="price-currency">USD</span>
+            ${p.pricePerMT.toLocaleString("en-US")}
+            <small>per Metric Ton (MT)</small>
+          </div>
+          <div class="price-divider"></div>
+          <div class="price-alt">
+            <span class="price-currency-sm">USD</span>
+            ${p.basePrice}
+            <small>per kg</small>
+          </div>
         </div>
 
         <div class="min-order">Min. order: ${p.minOrder} kg</div>
