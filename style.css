@@ -263,9 +263,9 @@ nav ul a:hover::after {
 /* ===== HERO / BANNER ===== */
 .hero {
   position: relative;
-  height: 78vh;
-  height: 78svh;
-  min-height: 480px;
+  height: 52vh;
+  height: 52svh;
+  min-height: 320px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1148,9 +1148,9 @@ footer {
     text-align: center;
   }
   .hero {
-    height: 65vh;
-    height: 65svh;
-    min-height: 420px;
+    height: 43vh;
+    height: 43svh;
+    min-height: 260px;
   }
   .section-title {
     font-size: 1.6rem;
