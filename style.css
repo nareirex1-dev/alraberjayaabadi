@@ -297,7 +297,7 @@ nav ul a:hover::after {
   color: #fff;
   padding: 0 40px;
   max-width: 480px;
-  right: 12%;
+  right: 7%;
   text-align: center;
   display: flex;
   flex-direction: column;
