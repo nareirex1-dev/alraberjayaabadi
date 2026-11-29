@@ -263,9 +263,9 @@ nav ul a:hover::after {
 /* ===== HERO / BANNER ===== */
 .hero {
   position: relative;
-  height: 78vh;
-  height: 78svh;
-  min-height: 480px;
+  height: 52vh;
+  height: 52svh;
+  min-height: 320px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -290,7 +290,7 @@ nav ul a:hover::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("image/banner_hero.webp") center/150% no-repeat;
+  background: url("image/banner_hero.webp") center/cover no-repeat;
   transform: scale(1.0);
   animation: none;
   z-index: -1;
@@ -1148,9 +1148,9 @@ footer {
     text-align: center;
   }
   .hero {
-    height: 65vh;
-    height: 65svh;
-    min-height: 420px;
+    height: 43vh;
+    height: 43svh;
+    min-height: 260px;
   }
   .section-title {
     font-size: 1.6rem;
