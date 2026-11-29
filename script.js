@@ -19,7 +19,8 @@ const products = [
     pricePerMT: 18000,
     basePrice: 18,
     port: "Belawan, Indonesia",
-    minOrder: 5,
+    minOrder: 15,
+    minOrderUnit: "MT",
     img: "image/green_bean_arabica.webp",
   },
   {
@@ -33,7 +34,8 @@ const products = [
     pricePerMT: 18000,
     basePrice: 18,
     port: "Belawan, Indonesia",
-    minOrder: 5,
+    minOrder: 15,
+    minOrderUnit: "MT",
     img: "image/green_bean_robusta.webp",
   },
   {
@@ -47,7 +49,8 @@ const products = [
     pricePerMT: 18000,
     basePrice: 18,
     port: "Belawan, Indonesia",
-    minOrder: 5,
+    minOrder: 100,
+    minOrderUnit: "kg",
     img: "image/roasted_coffee_bean_arabica.webp",
   },
   {
@@ -61,7 +64,8 @@ const products = [
     pricePerMT: 18000,
     basePrice: 18,
     port: "Belawan, Indonesia",
-    minOrder: 5,
+    minOrder: 100,
+    minOrderUnit: "kg",
     img: "image/roasted_coffee_bean_robusta.webp",
   },
   {
@@ -75,7 +79,8 @@ const products = [
     pricePerMT: 18000,
     basePrice: 18,
     port: "Belawan, Indonesia",
-    minOrder: 5,
+    minOrder: 100,
+    minOrderUnit: "kg",
     img: "image/roasted_grounded_coffee.webp",
   },
 ];
@@ -141,7 +146,7 @@ function renderProducts() {
           </div>
         </div>
 
-        <div class="min-order">Min. order: ${p.minOrder} kg</div>
+        <div class="min-order">Min. order: ${p.minOrder} ${p.minOrderUnit}</div>
         <div class="qty-control">
           <button onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button>
           <input type="number" id="qty-${p.id}" value="${p.minOrder}" min="${p.minOrder}" readonly>
