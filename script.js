@@ -15,7 +15,7 @@ const packages = {
 const products = [
   {
     id: 1,
-    name: "Gayo Premium Arabica",
+    name: "Arabica Green Bean",
     specs: {
       moisture: "12%",
       defect: "0.5%",
@@ -24,7 +24,7 @@ const products = [
     },
     basePrice: 7.5,
     minOrder: 5,
-    img: "placeholder-gambar/produk1.jpg",
+    img: "image/arabica_green_bean.webp",
   },
   {
     id: 2,
@@ -37,7 +37,7 @@ const products = [
     },
     basePrice: 5.5,
     minOrder: 5,
-    img: "placeholder-gambar/produk2.jpg",
+    img: "image/roasted_coffee_bean_robusta.webp",
   },
   {
     id: 3,
@@ -50,7 +50,7 @@ const products = [
     },
     basePrice: 8.5,
     minOrder: 3,
-    img: "placeholder-gambar/produk3.jpg",
+    img: "image/roasted_coffee_bean_arabica.webp",
   },
   {
     id: 4,
@@ -63,7 +63,7 @@ const products = [
     },
     basePrice: 6.5,
     minOrder: 5,
-    img: "placeholder-gambar/produk4.jpg",
+    img: "image/roasted_grounded_coffee.webp",
   },
   {
     id: 5,
@@ -76,7 +76,7 @@ const products = [
     },
     basePrice: 8.0,
     minOrder: 5,
-    img: "placeholder-gambar/produk5.jpg",
+    img: "image/roasted_green_bean.webp",
   },
 ];
 

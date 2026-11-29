@@ -290,7 +290,7 @@ nav ul a:hover::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: url("placeholder-gambar/banner.jpg") center/cover no-repeat;
+  background: url("image/banner_hero.webp") center/cover no-repeat;
   transform: scale(1.05);
   animation: heroZoom 20s ease-in-out infinite alternate;
   z-index: -1;
