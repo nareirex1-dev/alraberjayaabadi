@@ -734,6 +734,37 @@ nav ul a:hover::after {
   margin-top: 6px;
   letter-spacing: 0.5px;
 }
+/* ===== UNIT TOGGLE ===== */
+.unit-toggle {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+.unit-btn {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--text-dim);
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.unit-btn.active {
+  background: var(--yellow);
+  color: #000;
+  border-color: var(--yellow);
+}
+.qty-unit {
+  color: var(--text-dim);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0 6px;
+}
 .min-order {
   font-size: 0.78rem;
   color: #bdbdbd;

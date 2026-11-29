@@ -98,7 +98,7 @@ const products = [
 let cart = [];
 
 /* ========== CART PERSISTENCE (localStorage) ========== */
-const CART_KEY = "alra-cart-v2";
+const CART_KEY = "alra-cart-v4";
 function saveCart() {
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -108,9 +108,19 @@ function loadCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(CART_KEY) || "null");
     if (Array.isArray(saved)) {
-      cart = saved.filter((c) => c && c.qty > 0 && products.some((p) => p.id === c.id));
-      /* buang item lama yang price-nya null/string "null" */
-      cart = cart.filter((c) => c.price !== null && c.price !== "null");
+      cart = saved
+        .filter((c) => c && c.qty > 0 && products.some((p) => p.id === c.id))
+        .map((c) => {
+          /* selalu sinkronkan harga & info dari data produk terbaru */
+          const p = products.find((p) => p.id === c.id);
+          return {
+            ...c,
+            price:        p.minOrderUnit === "MT" ? (p.pricePerMT ?? 0) : (p.basePrice ?? 0),
+            unit:         p.minOrderUnit,
+            package:      p.priceTerm,
+            packageLabel: p.priceTermLabel,
+          };
+        });
     }
   } catch (e) {}
 }
@@ -161,9 +171,17 @@ function renderProducts() {
         </div>
 
         <div class="min-order">Min. order: ${p.minOrder} ${p.minOrderUnit}</div>
+        ${p.pricePerMT && p.minOrderUnit === "kg" ? `
+        <div class="unit-toggle">
+          <span>Order in:</span>
+          <button class="unit-btn active" id="unit-kg-${p.id}" onclick="setUnit(${p.id},'kg')">kg</button>
+          <button class="unit-btn" id="unit-mt-${p.id}" onclick="setUnit(${p.id},'MT')">MT</button>
+        </div>
+        ` : ""}
         <div class="qty-control">
           <button onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button>
           <input type="number" id="qty-${p.id}" value="${p.minOrder}" min="${p.minOrder}" readonly>
+          <span class="qty-unit" id="unit-label-${p.id}">${p.minOrderUnit}</span>
           <button onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button>
         </div>
         <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
@@ -174,14 +192,33 @@ function renderProducts() {
     .join("");
 }
 
-/* ========== UPDATE PRICE ON PACKAGE CHANGE (dihapus, FOB only) ========== */
+/* ========== UNIT TOGGLE (kg / MT) ========== */
+const selectedUnit = {}; // simpan pilihan unit per produk
+
+function setUnit(id, unit) {
+  const p = products.find((x) => x.id === id);
+  selectedUnit[id] = unit;
+
+  // update tombol aktif
+  document.getElementById(`unit-kg-${id}`).classList.toggle("active", unit === "kg");
+  document.getElementById(`unit-mt-${id}`).classList.toggle("active", unit === "MT");
+
+  // update label & reset qty ke minimum sesuai unit
+  document.getElementById(`unit-label-${id}`).textContent = unit;
+  const minQty = unit === "MT" ? 1 : p.minOrder;
+  const input = document.getElementById(`qty-${id}`);
+  input.min = minQty;
+  input.value = minQty;
+}
 
 /* ========== QTY ========== */
 function changeQty(id, delta) {
   const p = products.find((x) => x.id === id);
+  const unit = selectedUnit[id] || p.minOrderUnit;
+  const minQty = unit === "MT" ? 1 : p.minOrder;
   const input = document.getElementById(`qty-${id}`);
   let val = parseInt(input.value) + delta;
-  if (val < p.minOrder) val = p.minOrder;
+  if (val < minQty) val = minQty;
   if (val > 9999) val = 9999;
   input.value = val;
 }
@@ -190,21 +227,24 @@ function changeQty(id, delta) {
 function addToCart(id) {
   const p = products.find((x) => x.id === id);
   const qty = parseInt(document.getElementById(`qty-${id}`).value);
-  const price = priceOf(p);
+  const unit = selectedUnit[id] || p.minOrderUnit;
+
+  // harga sesuai unit yang dipilih
+  const unitPrice = unit === "MT" ? (p.pricePerMT ?? 0) : (p.basePrice ?? 0);
 
   const existing = cart.find((c) => c.id === id);
   if (existing) {
     existing.qty += qty;
   } else {
     cart.push({
-      id: p.id,
-      name: p.name,
-      img: p.img,
-      package: p.priceTerm,
+      id:           p.id,
+      name:         p.name,
+      img:          p.img,
+      package:      p.priceTerm,
       packageLabel: p.priceTermLabel,
-      price: priceOf(p),
-      unit: p.minOrderUnit,
-      qty: qty,
+      price:        unitPrice ?? 0,
+      unit:         unit,
+      qty:          qty,
     });
   }
   updateCart();
@@ -219,7 +259,7 @@ function updateCart() {
   const totalEl = document.getElementById("cart-total");
   const checkoutBtn = document.getElementById("checkout-btn");
 
-  countEl.textContent = cart.reduce((s, c) => s + c.qty, 0);
+  countEl.textContent = cart.length;
 
   if (cart.length === 0) {
     itemsEl.innerHTML = `<p class="cart-empty">Your cart is empty.</p>`;
