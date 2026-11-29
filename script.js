@@ -1,5 +1,5 @@
 /* ========== CONFIG ========== */
-const WA_NUMBER = "6281234567890"; // ⚠️ WAJIB diganti dengan nomor WhatsApp perusahaan (format 62xxx)
+const WA_NUMBER = "6285388441135";
 
 /* ========== PRICE TERM: FOB only ========== */
 const PRICE_TERM = "FOB (Free On Board)";
