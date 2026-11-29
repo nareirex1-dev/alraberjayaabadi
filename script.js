@@ -15,7 +15,7 @@ const packages = {
 const products = [
   {
     id: 1,
-    name: "Arabica Green Bean",
+    name: "green_bean_arabica",
     specs: {
       moisture: "12%",
       defect: "0.5%",
@@ -24,11 +24,11 @@ const products = [
     },
     basePrice: 7.5,
     minOrder: 5,
-    img: "image/arabica_green_bean.webp",
+    img: "image/green_bean_arabica.webp",
   },
   {
     id: 2,
-    name: "Lampung Robusta",
+    name: "green_bean_robusta",
     specs: {
       moisture: "13%",
       defect: "1%",
@@ -37,11 +37,11 @@ const products = [
     },
     basePrice: 5.5,
     minOrder: 5,
-    img: "image/roasted_coffee_bean_robusta.webp",
+    img: "image/green_bean_robusta.webp",
   },
   {
     id: 3,
-    name: "Toraja Arabica",
+    name: "roasted_coffee_bean_arabica",
     specs: {
       moisture: "12%",
       defect: "0.5%",
@@ -54,7 +54,7 @@ const products = [
   },
   {
     id: 4,
-    name: "Alra House Blend",
+    name: "roasted_coffee_bean_robusta",
     specs: {
       moisture: "12.5%",
       defect: "0.8%",
@@ -63,11 +63,11 @@ const products = [
     },
     basePrice: 6.5,
     minOrder: 5,
-    img: "image/roasted_grounded_coffee.webp",
+    img: "image/roasted_coffee_bean_robusta.webp",
   },
   {
     id: 5,
-    name: "Flores Bajawa Arabica",
+    name: "roasted_grounded_coffee",
     specs: {
       moisture: "12%",
       defect: "0.5%",
@@ -76,7 +76,7 @@ const products = [
     },
     basePrice: 8.0,
     minOrder: 5,
-    img: "image/roasted_green_bean.webp",
+    img: "image/roasted_grounded_coffee.webp",
   },
 ];
 
