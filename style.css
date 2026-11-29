@@ -665,22 +665,42 @@ nav ul a:hover::after {
   color: #fff;
 }
 
-.price {
-  font-weight: 800;
+.price-block {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: rgba(255, 196, 0, 0.07);
+  border: 1px solid rgba(255, 196, 0, 0.25);
+  border-radius: 12px;
+}
+.price-term-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
   color: var(--yellow);
-  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+.price-main {
+  font-weight: 900;
+  color: var(--yellow);
+  font-size: 1.5rem;
   line-height: 1.2;
 }
-.price small {
-  font-size: 0.75rem;
-  font-weight: 400;
+.price-main small {
+  font-size: 0.8rem;
+  font-weight: 500;
   color: #a8a8a8;
 }
-.price-note {
-  font-size: 0.72rem;
-  color: #a8a8a8;
-  margin-bottom: 10px;
+.price-alt {
+  font-size: 0.88rem;
+  color: var(--text-dim);
   margin-top: 4px;
+  font-weight: 600;
+}
+.price-alt small {
+  font-size: 0.78rem;
+  color: #888;
+  font-weight: 400;
 }
 .min-order {
   font-size: 0.78rem;

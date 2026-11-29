@@ -16,8 +16,8 @@ const products = [
       defect: "10%",
       grade: "Grade 1",
     },
-    pricePerMT: 27000,  // USD per Metric Ton
-    basePrice: 27,      // USD per kg
+    pricePerMT: 18000,
+    basePrice: 18,
     port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/green_bean_arabica.webp",
@@ -29,10 +29,9 @@ const products = [
       moisture: "13%",
       defect: "1%",
       grade: "Grade 1",
-      beanSize: "> 8 mm",
     },
-    pricePerMT: 27000,  // USD per Metric Ton
-    basePrice: 27,      // USD per kg
+    pricePerMT: 18000,
+    basePrice: 18,
     port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/green_bean_robusta.webp",
@@ -44,10 +43,9 @@ const products = [
       moisture: "12%",
       defect: "0.5%",
       grade: "Grade 1",
-      beanSize: "Screen 16–18",
     },
-    pricePerMT: 27000,  // USD per Metric Ton
-    basePrice: 27,      // USD per kg
+    pricePerMT: 18000,
+    basePrice: 18,
     port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/roasted_coffee_bean_arabica.webp",
@@ -59,10 +57,9 @@ const products = [
       moisture: "12.5%",
       defect: "0.8%",
       grade: "Premium Blend",
-      beanSize: "Screen 15–18",
     },
-    pricePerMT: 27000,  // USD per Metric Ton
-    basePrice: 27,      // USD per kg
+    pricePerMT: 18000,
+    basePrice: 18,
     port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/roasted_coffee_bean_robusta.webp",
@@ -74,10 +71,9 @@ const products = [
       moisture: "12%",
       defect: "0.5%",
       grade: "Grade 1",
-      beanSize: "Screen 16–18",
     },
-    pricePerMT: 27000,  // USD per Metric Ton
-    basePrice: 27,      // USD per kg
+    pricePerMT: 18000,
+    basePrice: 18,
     port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/roasted_grounded_coffee.webp",
@@ -126,13 +122,15 @@ function renderProducts() {
             <tr><th>Moisture</th><td>${p.specs.moisture}</td></tr>
             <tr><th>Defect</th><td>${p.specs.defect}</td></tr>
             <tr><th>Grade</th><td>${p.specs.grade}</td></tr>
-            <tr><th>Bean Size</th><td>${p.specs.beanSize}</td></tr>
           </table>
           <div class="spec-note">You can also request a custom specification.</div>
         </div>
 
-        <div class="price">${usd(p.basePrice)} <small>/kg</small></div>
-        <div class="price-note">Price FOB (Free On Board)</div>
+        <div class="price-block">
+          <div class="price-term-label">FOB — ${p.port}</div>
+          <div class="price-main">$${p.pricePerMT.toLocaleString("en-US")} <small>/ MT</small></div>
+          <div class="price-alt">or $${p.basePrice} <small>/ kg</small></div>
+        </div>
 
         <div class="min-order">Min. order: ${p.minOrder} kg</div>
         <div class="qty-control">
