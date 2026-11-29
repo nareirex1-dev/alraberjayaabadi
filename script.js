@@ -16,6 +16,8 @@ const products = [
       defect: "10%",
       grade: "Grade 1",
     },
+    priceTerm: "FOB",
+    priceTermLabel: "FOB (Free On Board)",
     pricePerMT: 18000,
     basePrice: 18,
     port: "Belawan, Indonesia",
@@ -25,12 +27,14 @@ const products = [
   },
   {
     id: 2,
-    name: "green_bean_robusta",
+    name: "GREEN BEAN ROBUSTA",
     specs: {
       moisture: "13%",
       defect: "1%",
       grade: "Grade 1",
     },
+    priceTerm: "FOB",
+    priceTermLabel: "FOB (Free On Board)",
     pricePerMT: 18000,
     basePrice: 18,
     port: "Belawan, Indonesia",
@@ -40,45 +44,51 @@ const products = [
   },
   {
     id: 3,
-    name: "roasted_coffee_bean_arabica",
+    name: "ROASTED COFFEE BEAN ARABICA",
     specs: {
       moisture: "12%",
       defect: "0.5%",
       grade: "Grade 1",
     },
-    pricePerMT: 18000,
-    basePrice: 18,
-    port: "Belawan, Indonesia",
+    priceTerm: "EXW",
+    priceTermLabel: "EXW (Ex Works)",
+    pricePerMT: null,
+    basePrice: null,
+    port: "Pontianak, Indonesia",
     minOrder: 100,
     minOrderUnit: "kg",
     img: "image/roasted_coffee_bean_arabica.webp",
   },
   {
     id: 4,
-    name: "roasted_coffee_bean_robusta",
+    name: "ROASTED COFFEE BEAN ROBUSTA",
     specs: {
       moisture: "12.5%",
       defect: "0.8%",
       grade: "Premium Blend",
     },
+    priceTerm: "EXW",
+    priceTermLabel: "EXW (Ex Works)",
     pricePerMT: 18000,
     basePrice: 18,
-    port: "Belawan, Indonesia",
+    port: "Pontianak, Indonesia",
     minOrder: 100,
     minOrderUnit: "kg",
     img: "image/roasted_coffee_bean_robusta.webp",
   },
   {
     id: 5,
-    name: "roasted_grounded_coffee",
+    name: "ROASTED GROUNDED COFFEE",
     specs: {
       moisture: "12%",
       defect: "0.5%",
       grade: "Grade 1",
     },
+    priceTerm: "EXW",
+    priceTermLabel: "EXW (Ex Works)",
     pricePerMT: 18000,
     basePrice: 18,
-    port: "Belawan, Indonesia",
+    port: "Pontianak, Indonesia",
     minOrder: 100,
     minOrderUnit: "kg",
     img: "image/roasted_grounded_coffee.webp",
@@ -99,6 +109,8 @@ function loadCart() {
     const saved = JSON.parse(localStorage.getItem(CART_KEY) || "null");
     if (Array.isArray(saved)) {
       cart = saved.filter((c) => c && c.qty > 0 && products.some((p) => p.id === c.id));
+      /* buang item lama yang price-nya null/string "null" */
+      cart = cart.filter((c) => c.price !== null && c.price !== "null");
     }
   } catch (e) {}
 }
@@ -108,7 +120,7 @@ const usd = (n) =>
   "$ " + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
 function priceOf(product) {
-  return product.basePrice;
+  return product.basePrice ?? 0;
 }
 
 /* ========== RENDER CATALOG ========== */
@@ -132,7 +144,8 @@ function renderProducts() {
         </div>
 
         <div class="price-block">
-          <div class="price-term-label">🚢 FOB · ${p.port}</div>
+          <div class="price-term-label">🚢 ${p.priceTermLabel} · ${p.port}</div>
+          ${p.pricePerMT ? `
           <div class="price-main">
             <span class="price-currency">USD</span>
             ${p.pricePerMT.toLocaleString("en-US")}
@@ -144,6 +157,7 @@ function renderProducts() {
             ${p.basePrice}
             <small>per kg</small>
           </div>
+          ` : `<div class="price-on-request">Price on Request</div>`}
         </div>
 
         <div class="min-order">Min. order: ${p.minOrder} ${p.minOrderUnit}</div>
@@ -186,9 +200,10 @@ function addToCart(id) {
       id: p.id,
       name: p.name,
       img: p.img,
-      package: "FOB",
-      packageLabel: PRICE_TERM,
-      price: price,
+      package: p.priceTerm,
+      packageLabel: p.priceTermLabel,
+      price: priceOf(p),
+      unit: p.minOrderUnit,
       qty: qty,
     });
   }
@@ -221,7 +236,7 @@ function updateCart() {
       <div class="info">
         <h4>${c.name}</h4>
         <span class="pkg">${c.package}</span>
-        <div class="sub">${c.qty} kg × ${usd(c.price)} = <b>${usd(c.qty * c.price)}</b></div>
+        <div class="sub">${c.qty} ${c.unit} × ${c.price ? usd(c.price) : "Price on Request"} = <b>${c.price ? usd(c.qty * c.price) : "-"}</b></div>
       </div>
       <button class="remove" onclick="removeItem(${i})">Remove</button>
     </div>

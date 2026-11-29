@@ -733,6 +733,14 @@ nav ul a:hover::after {
   color: #888;
   font-weight: 400;
 }
+.price-on-request {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
 .min-order {
   font-size: 0.78rem;
   color: #bdbdbd;
