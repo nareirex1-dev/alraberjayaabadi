@@ -24,7 +24,7 @@ const products = [
     },
     basePrice: 7.5,
     minOrder: 5,
-    img: "image/arabica_green_bean.webp",
+    img: "image/green_bean_arabica.webp",
   },
   {
     id: 2,
@@ -37,7 +37,7 @@ const products = [
     },
     basePrice: 5.5,
     minOrder: 5,
-    img: "image/roasted_coffee_bean_robusta.webp",
+    img: "image/green_bean_robusta.webp",
   },
   {
     id: 3,
