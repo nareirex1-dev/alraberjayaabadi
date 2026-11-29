@@ -1229,7 +1229,9 @@ footer {
   }
   .hero-content p {
     font-size: 0.72rem;
-    white-space: nowrap;
+    white-space: normal;
+    word-break: break-word;
+    line-height: 1.5;
   }
   .hero-content a {
     padding: 8px 20px;
@@ -1276,7 +1278,8 @@ footer {
   }
   .hero-content p {
     font-size: 0.65rem;
-    white-space: nowrap;
+    white-space: normal;
+    word-break: break-word;
   }
 }
 
