@@ -16,7 +16,9 @@ const products = [
       defect: "10%",
       grade: "Grade 1",
     },
-    basePrice: 7.5,
+    pricePerMT: 27000,  // USD per Metric Ton
+    basePrice: 27,      // USD per kg
+    port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/green_bean_arabica.webp",
   },
@@ -29,7 +31,9 @@ const products = [
       grade: "Grade 1",
       beanSize: "> 8 mm",
     },
-    basePrice: 5.5,
+    pricePerMT: 27000,  // USD per Metric Ton
+    basePrice: 27,      // USD per kg
+    port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/green_bean_robusta.webp",
   },
@@ -42,8 +46,10 @@ const products = [
       grade: "Grade 1",
       beanSize: "Screen 16–18",
     },
-    basePrice: 8.5,
-    minOrder: 3,
+    pricePerMT: 27000,  // USD per Metric Ton
+    basePrice: 27,      // USD per kg
+    port: "Belawan, Indonesia",
+    minOrder: 5,
     img: "image/roasted_coffee_bean_arabica.webp",
   },
   {
@@ -55,7 +61,9 @@ const products = [
       grade: "Premium Blend",
       beanSize: "Screen 15–18",
     },
-    basePrice: 6.5,
+    pricePerMT: 27000,  // USD per Metric Ton
+    basePrice: 27,      // USD per kg
+    port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/roasted_coffee_bean_robusta.webp",
   },
@@ -68,7 +76,9 @@ const products = [
       grade: "Grade 1",
       beanSize: "Screen 16–18",
     },
-    basePrice: 8.0,
+    pricePerMT: 27000,  // USD per Metric Ton
+    basePrice: 27,      // USD per kg
+    port: "Belawan, Indonesia",
     minOrder: 5,
     img: "image/roasted_grounded_coffee.webp",
   },

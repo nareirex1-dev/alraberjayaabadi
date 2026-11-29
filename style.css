@@ -263,9 +263,7 @@ nav ul a:hover::after {
 /* ===== HERO / BANNER ===== */
 .hero {
   position: relative;
-  height: 52vh;
-  height: 52svh;
-  min-height: 320px;
+  width: 100%;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -273,7 +271,12 @@ nav ul a:hover::after {
   border-bottom: 3px solid var(--yellow);
   overflow: hidden;
 }
-/* Overlay gradient: tipis agar gambar tetap jelas */
+.hero-bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
 .hero::after {
   content: "";
   position: absolute;
@@ -285,18 +288,11 @@ nav ul a:hover::after {
     rgba(0, 0, 0, 0.20) 100%
   );
 }
-/* Background langsung tanpa zoom */
 .hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("image/banner_hero.webp") center/cover no-repeat;
-  transform: scale(1.0);
-  animation: none;
-  z-index: -1;
+  display: none;
 }
 .hero-content {
-  position: relative;
+  position: absolute;
   z-index: 2;
   color: #fff;
   padding: 0 20px;
