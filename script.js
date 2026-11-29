@@ -98,7 +98,7 @@ const products = [
 let cart = [];
 
 /* ========== CART PERSISTENCE (localStorage) ========== */
-const CART_KEY = "alra-cart-v1";
+const CART_KEY = "alra-cart-v2";
 function saveCart() {
   try {
     localStorage.setItem(CART_KEY, JSON.stringify(cart));
@@ -285,18 +285,29 @@ function closeMenu() {
 function checkoutWA() {
   if (cart.length === 0) return;
 
-  const total = cart.reduce((s, c) => s + c.qty * c.price, 0);
+  const itemsWithPrice = cart.filter((c) => c.price > 0);
+  const itemsNoPrice   = cart.filter((c) => !c.price);
+  const total = itemsWithPrice.reduce((s, c) => s + c.qty * c.price, 0);
 
   let pesan = "Hello *Alra Berjaya Abadi*, I would like to place an order:\n\n";
   cart.forEach((c, i) => {
     pesan += `${i + 1}. ${c.name}\n`;
     pesan += `   Price Term: ${c.packageLabel}\n`;
-    pesan += `   Quantity: ${c.qty} kg\n`;
-    pesan += `   Unit Price: ${usd(c.price)}/kg\n`;
-    pesan += `   Subtotal: ${usd(c.qty * c.price)}\n\n`;
+    pesan += `   Quantity: ${c.qty} ${c.unit}\n`;
+    if (c.price > 0) {
+      pesan += `   Unit Price: USD ${c.price} / ${c.unit}\n`;
+      pesan += `   Subtotal: USD ${(c.qty * c.price).toLocaleString("en-US")}\n\n`;
+    } else {
+      pesan += `   Unit Price: Price on Request\n`;
+      pesan += `   Subtotal: -\n\n`;
+    }
   });
   pesan += `━━━━━━━━━━━━━━\n`;
-  pesan += `*TOTAL: ${usd(total)}*\n\n`;
+  if (itemsNoPrice.length > 0) {
+    pesan += `*TOTAL: USD ${total.toLocaleString("en-US")} + Price on Request for ${itemsNoPrice.map(c => c.name).join(", ")}*\n\n`;
+  } else {
+    pesan += `*TOTAL: USD ${total.toLocaleString("en-US")}*\n\n`;
+  }
   pesan += `Please confirm availability and the next steps. Thank you 🙏`;
 
   const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(pesan)}`;
