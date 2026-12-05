@@ -94,7 +94,7 @@ const products = [
     id: 5,
     name: "GROUNDED COFFEE",
     specs: {
-      grindSize: "1. Extra Coarse | 2. Medium | 3. Fine",
+      grindSize: "Extra Coarse / Medium / Fine",
     },
     priceTerm: "EXW",
     priceTermLabel: "EXW (Ex Works)",
