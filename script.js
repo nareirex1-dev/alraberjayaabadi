@@ -56,14 +56,11 @@ const products = [
     id: 3,
     name: "ROASTED COFFEE BEAN ARABICA",
     specs: {
-      variety:       "-",
-      origin:        "-",
-      process:       "-",
-      grade:         "Grade 1",
-      sizeScreen:    "-",
-      moisture:      "12%",
-      defect:        "0.5%",
-      flavorNotes:   "-",
+      variety:    "-",
+      origin:     "-",
+      grade:      "-",
+      sizeScreen: "-",
+      roastLevel: "-",
     },
     priceTerm: "EXW",
     priceTermLabel: "EXW (Ex Works)",
@@ -78,14 +75,11 @@ const products = [
     id: 4,
     name: "ROASTED COFFEE BEAN ROBUSTA",
     specs: {
-      variety:       "-",
-      origin:        "-",
-      process:       "-",
-      grade:         "Premium Blend",
-      sizeScreen:    "-",
-      moisture:      "12.5%",
-      defect:        "0.8%",
-      flavorNotes:   "-",
+      variety:    "-",
+      origin:     "-",
+      grade:      "-",
+      sizeScreen: "-",
+      roastLevel: "-",
     },
     priceTerm: "EXW",
     priceTermLabel: "EXW (Ex Works)",
@@ -100,14 +94,7 @@ const products = [
     id: 5,
     name: "GROUNDED COFFEE",
     specs: {
-      variety:       "-",
-      origin:        "-",
-      process:       "-",
-      grade:         "Grade 1",
-      sizeScreen:    "-",
-      moisture:      "12%",
-      defect:        "0.5%",
-      flavorNotes:   "-",
+      grindSize: "1. Extra Coarse (Kasar) | 2. Medium (Sedang) | 3. Fine (Halus)",
     },
     priceTerm: "EXW",
     priceTermLabel: "EXW (Ex Works)",
@@ -171,6 +158,15 @@ function renderProducts() {
         <div class="spec-box">
           <div class="spec-label">Product Specification</div>
           <table class="spec-table">
+            ${"grindSize" in p.specs ? `
+            <tr><th>Grind Size</th><td>${p.specs.grindSize}</td></tr>
+            ` : "roastLevel" in p.specs ? `
+            <tr><th>Variety</th><td>${p.specs.variety}</td></tr>
+            <tr><th>Origin</th><td>${p.specs.origin}</td></tr>
+            <tr><th>Grade</th><td>${p.specs.grade}</td></tr>
+            <tr><th>Size Screen</th><td>${p.specs.sizeScreen}</td></tr>
+            <tr><th>Roast Level</th><td>${p.specs.roastLevel}</td></tr>
+            ` : `
             <tr><th>Variety</th><td>${p.specs.variety}</td></tr>
             <tr><th>Origin</th><td>${p.specs.origin}</td></tr>
             <tr><th>Process Method</th><td>${p.specs.process}</td></tr>
@@ -179,6 +175,7 @@ function renderProducts() {
             <tr><th>Moisture</th><td>${p.specs.moisture}</td></tr>
             <tr><th>Defect</th><td>${p.specs.defect}</td></tr>
             <tr><th>Flavor Notes</th><td>${p.specs.flavorNotes}</td></tr>
+            `}
           </table>
           <div class="spec-note">You can also request a custom specification.</div>
         </div>
