@@ -207,7 +207,11 @@ function renderProducts() {
         ` : ""}
         <div class="qty-control">
           <button onclick="changeQty(${p.id},-1)" aria-label="Decrease quantity">−</button>
-          <input type="number" id="qty-${p.id}" value="${p.minOrder}" min="${p.minOrder}" readonly>
+          <input type="number" id="qty-${p.id}" value="${p.minOrder}" min="${p.minOrder}"
+            oninput="validateQty(${p.id})"
+            onblur="clampQty(${p.id})"
+            onkeydown="if(event.key==='Enter') this.blur()"
+            aria-label="Quantity">
           <span class="qty-unit" id="unit-label-${p.id}">${p.minOrderUnit}</span>
           <button onclick="changeQty(${p.id},1)" aria-label="Increase quantity">+</button>
         </div>
@@ -221,6 +225,26 @@ function renderProducts() {
 
 /* ========== UNIT TOGGLE (kg / MT) ========== */
 const selectedUnit = {}; // simpan pilihan unit per produk
+
+/* izinkan mengetik angka, kosong sementara dibolehkan */
+function validateQty(id) {
+  const input = document.getElementById(`qty-${id}`);
+  const val = input.value;
+  /* hapus karakter non-angka */
+  input.value = val.replace(/[^0-9]/g, "");
+}
+
+/* saat blur / enter: clamp ke min-max */
+function clampQty(id) {
+  const p = products.find((x) => x.id === id);
+  const unit = selectedUnit[id] || p.minOrderUnit;
+  const minQty = unit === "MT" ? 1 : p.minOrder;
+  const input = document.getElementById(`qty-${id}`);
+  let val = parseInt(input.value);
+  if (isNaN(val) || val < minQty) val = minQty;
+  if (val > 9999) val = 9999;
+  input.value = val;
+} // simpan pilihan unit per produk
 
 function setUnit(id, unit) {
   const p = products.find((x) => x.id === id);

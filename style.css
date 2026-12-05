@@ -801,7 +801,7 @@ nav ul a:hover::after {
   color: #000;
 }
 .qty-control input {
-  width: 48px;
+  width: 60px;
   height: 40px;
   border: none;
   text-align: center;
@@ -810,8 +810,14 @@ nav ul a:hover::after {
   outline: none;
   background: transparent;
   color: #fff;
+  cursor: text;
   -moz-appearance: textfield;
   appearance: textfield;
+}
+.qty-control input:focus {
+  background: rgba(255, 196, 0, 0.1);
+  border-radius: 4px;
+  outline: 1px solid var(--yellow);
 }
 .qty-control input::-webkit-outer-spin-button,
 .qty-control input::-webkit-inner-spin-button {
