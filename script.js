@@ -38,7 +38,7 @@ const products = [
       origin:        "Lampung / East Java",
       process:       "Full Wash / Semi Wash / Natural / Honey / Wet Hulled",
       grade:         "Grade 1",
-      sizeScreen:    "Screen 15–18 mm",
+      sizeScreen:    "15–18 mm",
       moisture:      "Max 12.5%",
       defect:        "Max 10%",
       flavorNotes:   "Fruity / Chocolate / Caramel / Medium Acidity / Nutty",
