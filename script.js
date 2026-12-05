@@ -224,39 +224,46 @@ function renderProducts() {
 }
 
 /* ========== UNIT TOGGLE (kg / MT) ========== */
-const selectedUnit = {}; // simpan pilihan unit per produk
+const selectedUnit = {};
 
 /* izinkan mengetik angka, kosong sementara dibolehkan */
 function validateQty(id) {
   const input = document.getElementById(`qty-${id}`);
-  const val = input.value;
-  /* hapus karakter non-angka */
-  input.value = val.replace(/[^0-9]/g, "");
+  input.value = input.value.replace(/[^0-9]/g, "");
 }
 
-/* saat blur / enter: clamp ke min-max */
+/* hitung minimum order sesuai unit yang dipilih */
+function getMinQty(p, unit) {
+  if (unit === "MT") {
+    /* green bean: minOrder dalam MT langsung
+       produk kg: min 1 MT */
+    return p.minOrderUnit === "MT" ? p.minOrder : 1;
+  }
+  /* satuan kg: pakai minOrder langsung */
+  return p.minOrder;
+}
+
+/* saat blur / enter: clamp ke min-max, tidak boleh di bawah minimum */
 function clampQty(id) {
   const p = products.find((x) => x.id === id);
   const unit = selectedUnit[id] || p.minOrderUnit;
-  const minQty = unit === "MT" ? 1 : p.minOrder;
+  const minQty = getMinQty(p, unit);
   const input = document.getElementById(`qty-${id}`);
   let val = parseInt(input.value);
   if (isNaN(val) || val < minQty) val = minQty;
   if (val > 9999) val = 9999;
   input.value = val;
-} // simpan pilihan unit per produk
+}
 
 function setUnit(id, unit) {
   const p = products.find((x) => x.id === id);
   selectedUnit[id] = unit;
 
-  // update tombol aktif
   document.getElementById(`unit-kg-${id}`).classList.toggle("active", unit === "kg");
   document.getElementById(`unit-mt-${id}`).classList.toggle("active", unit === "MT");
-
-  // update label & reset qty ke minimum sesuai unit
   document.getElementById(`unit-label-${id}`).textContent = unit;
-  const minQty = unit === "MT" ? 1 : p.minOrder;
+
+  const minQty = getMinQty(p, unit);
   const input = document.getElementById(`qty-${id}`);
   input.min = minQty;
   input.value = minQty;
@@ -266,7 +273,7 @@ function setUnit(id, unit) {
 function changeQty(id, delta) {
   const p = products.find((x) => x.id === id);
   const unit = selectedUnit[id] || p.minOrderUnit;
-  const minQty = unit === "MT" ? 1 : p.minOrder;
+  const minQty = getMinQty(p, unit);
   const input = document.getElementById(`qty-${id}`);
   let val = parseInt(input.value) + delta;
   if (val < minQty) val = minQty;
