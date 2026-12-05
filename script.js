@@ -58,7 +58,7 @@ const products = [
     specs: {
       variety:    "Gayo / Mandailing / Java / Kintamani",
       origin:     "Aceh / Sumatra / West Java / East Java",
-      grade:      "Grade 1 / Grade 2",
+      grade:      "Grade 1",
       sizeScreen: "Screen 15–18",
       roastLevel: "-",
     },
@@ -77,7 +77,7 @@ const products = [
     specs: {
       variety:    "Lampung / Dampit",
       origin:     "Lampung / East Java",
-      grade:      "Grade 1 / Grade 2",
+      grade:      "Grade 1",
       sizeScreen: "Screen 15–18",
       roastLevel: "-",
     },
