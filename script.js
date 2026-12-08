@@ -66,7 +66,7 @@ const products = [
     priceTermLabel: "EXW (Ex Works)",
     pricePerMT: 43000,
     basePrice: 43,
-    port: "Belawan, Indonesia",
+    port: "Medan, Indonesia",
     minOrder: 500,
     minOrderUnit: "kg",
     img: "image/roasted_coffee_bean_arabica.webp",
